@@ -104,6 +104,84 @@ Use: `python -m streamlit run frontend-streamlit/app.py`
 - Backend (8000): Change port in `backend-fastapi/main.py`
 - Frontend (8501): Use `streamlit run --server.port 8502 frontend-streamlit/app.py`
 
+## Deployment
+
+### Backend Deployment (Render)
+
+1. **Push to GitHub**:
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/yourusername/nirmaan.git
+git push -u origin main
+```
+
+2. **Deploy on Render**:
+   - Go to [render.com](https://render.com) and sign in
+   - Click **"New +"** → **"Web Service"**
+   - Connect your GitHub repository
+   - Configure:
+     - **Name**: nirmaan-backend
+     - **Environment**: Python 3
+     - **Build Command**: `pip install -r requirements.txt`
+     - **Start Command**: `uvicorn backend-fastapi.main:app --host 0.0.0.0 --port $PORT`
+     - **Plan**: Free
+   - Click **"Create Web Service"**
+   - Wait for deployment (5-10 minutes)
+   - Copy your backend URL (e.g., `https://nirmaan-backend.onrender.com`)
+
+3. **Upload Rubric**:
+   - Add your Excel rubric file to the `data/` folder in your repository
+   - Commit and push:
+   ```bash
+   git add data/your_rubric.xlsx
+   git commit -m "Add rubric file"
+   git push
+   ```
+
+### Frontend Deployment (Streamlit Cloud)
+
+1. **Configure Streamlit Secrets**:
+   - Go to [share.streamlit.io](https://share.streamlit.io)
+   - Click **"New app"**
+   - Select your GitHub repository
+   - Set:
+     - **Main file path**: `frontend-streamlit/app.py`
+     - **Python version**: 3.12
+   
+2. **Add Environment Variable**:
+   - In Streamlit Cloud, go to **"Settings"** → **"Secrets"**
+   - Add:
+   ```toml
+   API_URL = "https://your-backend-url.onrender.com"
+   ```
+   - Replace with your actual Render backend URL
+
+3. **Deploy**:
+   - Click **"Deploy"**
+   - Wait 2-3 minutes for deployment
+   - Your app will be live at `https://yourusername-nirmaan.streamlit.app`
+
+### Important Notes
+
+- **Render Free Tier**: Backend may sleep after inactivity (takes 30s to wake up on first request)
+- **Large Files**: Ensure your rubric file is < 100MB
+- **API URL**: Update the `API_URL` in Streamlit secrets after backend deployment
+- **CORS**: The backend allows all origins (`*`). For production, restrict to your Streamlit app URL
+
+### Testing Deployment
+
+1. Open your Streamlit app URL
+2. Paste a test transcript
+3. Click "Score Transcript"
+4. If it takes 30+ seconds on first try, the backend is waking up from sleep
+
+## Local Development
+
+- Run the backend and frontend locally
+- Test the system with sample data
+
 ## License
 
 MIT License

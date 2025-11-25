@@ -2,9 +2,10 @@ import streamlit as st
 import requests
 import pandas as pd
 import plotly.graph_objects as go
+import os
 
-# Configuration
-API_URL = "http://localhost:8000"
+# Configuration - Use environment variable for deployed API URL
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(
     page_title="AI Transcript Grading System",
