@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+streamlit
+pandas
+sentence-transformers
+scikit-learn
+pydantic
+requests
+torch
+numpy
+plotly
+huggingface-hub
+transformers
+openpyxl
+language-tool-python
+vaderSentiment
+spacy
